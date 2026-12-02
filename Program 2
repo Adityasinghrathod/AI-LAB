@@ -1,0 +1,25 @@
+
+rooms = {
+    'A': 'Dirty',
+    'B': 'Dirty'
+}
+
+location = 'A'
+
+while 'Dirty' in rooms.values():
+
+    print("Current Location:", location)
+
+    if rooms[location] == 'Dirty':
+        print("Room", location, "is Dirty")
+        print("Cleaning Room", location)
+        rooms[location] = 'Clean'
+
+    if location == 'A':
+        location = 'B'
+    else:
+        location = 'A'
+
+    print("Room Status:", rooms)
+
+print("\nAll rooms are clean!")
