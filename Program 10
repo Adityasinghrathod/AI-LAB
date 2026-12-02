@@ -1,0 +1,26 @@
+
+facts = {"Ram", "Sita"}
+
+rules = {
+    "Human": ["Ram", "Sita"],
+    "Mortal": []
+}
+
+def forward_chaining(facts, rules):
+    new_fact = True
+
+    while new_fact:
+        new_fact = False
+
+        for person in rules["Human"]:
+            if person in facts and person not in rules["Mortal"]:
+                rules["Mortal"].append(person)
+                print(person, "is Mortal")
+                new_fact = True
+
+    return rules["Mortal"]
+
+
+result = forward_chaining(facts, rules)
+
+print("Final Facts:", result)
