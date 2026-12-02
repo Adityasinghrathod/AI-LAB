@@ -1,0 +1,75 @@
+
+import heapq
+
+def heuristic(state, goal):
+    distance = 0
+
+    for i in range(9):
+        if state[i] != 0:
+            goal_pos = goal.index(state[i])
+            distance += abs(i // 3 - goal_pos // 3)
+            distance += abs(i % 3 - goal_pos % 3)
+
+    return distance
+
+
+def astar(start, goal):
+    pq = []
+    heapq.heappush(pq, (0, start, []))
+
+    visited = set()
+
+    while pq:
+        cost, state, path = heapq.heappop(pq)
+
+        if state == goal:
+            return path + [state]
+
+        if state in visited:
+            continue
+
+        visited.add(state)
+
+        zero = state.index(0)
+        row, col = divmod(zero, 3)
+
+        moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+        for dr, dc in moves:
+            r, c = row + dr, col + dc
+
+            if 0 <= r < 3 and 0 <= c < 3:
+                new_zero = r * 3 + c
+                new_state = list(state)
+
+                new_state[zero], new_state[new_zero] = (
+                    new_state[new_zero], new_state[zero]
+                )
+
+                new_state = tuple(new_state)
+
+                if new_state not in visited:
+                    g = len(path) + 1
+                    h = heuristic(new_state, goal)
+                    f = g + h
+
+                    heapq.heappush(
+                        pq, (f, new_state, path + [state])
+                    )
+
+    return None
+
+
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+result = astar(start, goal)
+
+if result:
+    print("Solution found:")
+    for state in result:
+        for i in range(0, 9, 3):
+            print(state[i:i+3])
+        print()
+else:
+    print("No solution found")
