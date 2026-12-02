@@ -1,0 +1,72 @@
+
+import random
+import math
+
+def heuristic(board):
+    conflicts = 0
+
+    for i in range(8):
+        for j in range(i + 1, 8):
+            if abs(board[i] - board[j]) == abs(i - j):
+                conflicts += 1
+
+    return conflicts
+
+
+def simulated_annealing():
+    board = list(range(8))
+    random.shuffle(board)
+
+    temperature = 100
+    cooling_rate = 0.99
+
+    while temperature > 0.1:
+        if heuristic(board) == 0:
+            return board
+
+        new_board = board[:]
+
+        row1, row2 = random.sample(range(8), 2)
+        new_board[row1], new_board[row2] = (
+            new_board[row2], new_board[row1]
+        )
+
+        current_cost = heuristic(board)
+        new_cost = heuristic(new_board)
+
+        if new_cost < current_cost:
+            board = new_board
+        else:
+            probability = math.exp(
+                (current_cost - new_cost) / temperature
+            )
+
+            if random.random() < probability:
+                board = new_board
+
+        temperature *= cooling_rate
+
+    if heuristic(board) == 0:
+        return board
+
+    return None
+
+
+solution = simulated_annealing()
+
+if solution:
+    print("Solution Found:")
+
+    for i in range(8):
+        for j in range(8):
+            if solution[i] == j:
+                print("Q", end=" ")
+            else:
+                print(".", end=" ")
+        print()
+
+    print("Heuristic Value:", heuristic(solution))
+
+else:
+    print("No solution found")
+
