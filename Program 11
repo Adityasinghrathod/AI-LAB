@@ -1,0 +1,24 @@
+
+def resolution(c1, c2):
+    for literal in c1:
+        negation = "NOT " + literal if not literal.startswith("NOT ") else literal[4:]
+
+        if negation in c2:
+            new_clause = (set(c1) | set(c2)) - {literal, negation}
+            return new_clause
+
+    return None
+
+
+clause1 = {"P", "Q"}
+clause2 = {"NOT P", "R"}
+
+print("Clause 1:", clause1)
+print("Clause 2:", clause2)
+
+result = resolution(clause1, clause2)
+
+if result is not None:
+    print("Resolvent:", result)
+else:
+    print("Resolution not possible")
